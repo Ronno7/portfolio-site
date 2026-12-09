@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIM 335 Game Engine Architecture Assignment Portfolio | Ryan Smith</title>
+  <meta name="description" content="Six Unity projects from SIM 335 Game Engine Architecture by Ryan Smith. Each entry defines its pattern or principle and links to the example, a playable WebGL build, and the scripts on GitHub.">
+  <meta name="author" content="Ryan Smith">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ronno7.github.io/portfolio-site/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SIM 335 Game Engine Architecture Assignment Portfolio | Ryan Smith">
+  <meta property="og:description" content="Six Unity projects, each with a definition of its pattern or principle, a playable WebGL build, and the scripts on GitHub.">
+  <meta property="og:url" content="https://ronno7.github.io/portfolio-site/">
+  <meta property="og:image" content="https://ronno7.github.io/portfolio-site/assets/img/social-preview.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="503">
+  <meta property="og:image:alt" content="Outbreak, a spatial partition demo: hundreds of people on a grid with zombies spreading through them.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <h1 class="title">
+        <span class="title-course">SIM 335 Game Engine Architecture</span>
+        <span class="title-main">Assignment Portfolio</span>
+      </h1>
+      <p class="byline">Ryan Smith</p>
+      <p class="lede">Six Unity projects from the course, each built from a published example and then extended. Every entry defines the pattern or principle, shows how the project uses it, and describes what changed from the example. Each links to the example, a playable WebGL build, and the scripts on GitHub.</p>
+
+      <nav class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title" class="label">Contents</h2>
+        <ol role="list">
+          <li><a href="#state"><span class="num">01</span><span class="toc-concept">State</span><span class="toc-project">Nystrom’s Heroine</span></a></li>
+          <li><a href="#game-development-patterns"><span class="num">02</span><span class="toc-concept">Game Development Patterns</span><span class="toc-project">DesignPatternLab</span></a></li>
+          <li><a href="#spatial-partition"><span class="num">03</span><span class="toc-concept">Spatial Partition</span><span class="toc-project">Outbreak</span></a></li>
+          <li><a href="#abstract-factory"><span class="num">04</span><span class="toc-concept">Abstract Factory</span><span class="toc-project">Spawn Systems ++</span></a></li>
+          <li><a href="#single-responsibility"><span class="num">05</span><span class="toc-concept">Single Responsibility Principle</span><span class="toc-project">Zap the Cubes</span></a></li>
+          <li><a href="#solid"><span class="num">06</span><span class="toc-concept">SOLID</span><span class="toc-project">SOLID Selection ++</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- 01 · State -->
+    <article class="entry" id="state" aria-labelledby="state-title">
+      <header class="entry-head">
+        <p class="entry-num">01</p>
+        <h2 id="state-title">State</h2>
+        <p class="entry-project">Nystrom’s Heroine</p>
+      </header>
+
+      <figure class="entry-shot">
+        <img src="assets/img/state-heroine.webp" width="960" height="600" alt="Nystrom’s Heroine build: a blue capsule in the air above a grey floor. The HUD reads State: Jumping and Extra jump: Used." fetchpriority="high">
+        <figcaption>Second jump. The HUD reads the current state.</figcaption>
+      </figure>
+
+      <div class="entry-body">
+        <section>
+          <h3>Definition</h3>
+          <p>The State pattern lets an object change its behaviour when its internal state changes. Each state is a class behind a shared interface, and the object hands input and updates to whichever state is current. A finite state machine is the simplest form: a fixed set of states, one active at a time, with transitions triggered by input.</p>
+        </section>
+        <section>
+          <h3>In this project</h3>
+          <p>The heroine is a finite state machine with four states: Standing, Jumping, Ducking, and Diving. Each implements <code>IHeroineState</code> with <code>Enter</code>, <code>HandleInput</code>, <code>Tick</code>, and <code>Exit</code>. <code>HeroineController</code> holds one instance of each and forwards input and updates only to <code>CurrentState</code>. <code>ChangeState</code> runs <code>Exit</code> on the old state and <code>Enter</code> on the new one, so setup and cleanup, like shrinking the collider for a duck, stay with the state that needs them.</p>
+        </section>
+        <section>
+          <h3>Example and changes</h3>
+          <p>Nystrom’s chapter starts with a heroine whose input handling grows into a tangle of flags, then rebuilds it as a state machine with standing, jumping, ducking, and diving, and adds enter and exit actions. I built that machine in Unity on a <code>CharacterController</code>, then added WASD movement, sprint as a Standing-only behaviour, a double jump that resets on landing, a pause that keeps state and velocity even in midair, and a HUD that shows the active state.</p>
+        </section>
+      </div>
+
+      <ul class="entry-links" role="list">
+        <li><span class="link-kind">Example</span><a href="https://gameprogrammingpatterns.com/state.html" target="_blank" rel="noopener">Robert Nystrom, <cite>Game Programming Patterns</cite>: State<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Play</span><a href="https://ronno7.github.io/NystromsHeroine/" target="_blank" rel="noopener">WebGL build<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Source</span><a href="https://github.com/Ronno7/NystromsHeroine" target="_blank" rel="noopener">Ronno7/NystromsHeroine<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+
+    <!-- 02 · Game Development Patterns -->
+    <article class="entry entry--extended" id="game-development-patterns" aria-labelledby="patterns-title">
+      <header class="entry-head">
+        <p class="entry-num">02</p>
+        <h2 id="patterns-title">Game Development Patterns</h2>
+        <p class="entry-project">DesignPatternLab</p>
+      </header>
+
+      <figure class="entry-shot">
+        <img src="assets/img/patterns-designpatternlab.webp" width="960" height="600" alt="DesignPatternLab final stage: a road seen from behind the bike, with panels for the race, bike state, commands, power-ups, drone behaviours, attachments, drone pool, bike HUD, and observer test." loading="lazy">
+        <figcaption>Final stage: a race in progress with every chapter’s panel open.</figcaption>
+      </figure>
+
+      <div class="entry-body">
+        <section>
+          <h3>Definition</h3>
+          <p>A design pattern is a named, reusable solution to a problem that recurs in software design. It describes how classes and objects work together rather than giving finished code. This project covers the nine patterns in David Baron’s book, each defined in the table below.</p>
+        </section>
+        <section>
+          <h3>In this project</h3>
+          <p>All nine run in one bike-racing project, built up in four stages. The Main scene has a labelled panel for each chapter, so every pattern can be tested on its own or alongside the others. Each stage has its own branch and WebGL build.</p>
+        </section>
+        <section>
+          <h3>Example and changes</h3>
+          <p>Baron’s book presents each pattern as a separate sample with its own test client. I built the chapters into one project that carries forward, kept each test client as an on-screen panel, and saved each stage as a branch and a build. In the final stage the patterns work together. Track pickups apply Visitor power-ups through Command, so replays include them. Replays also record damage from the Observer test and attachment changes from the Decorator chapter, and pickups reset on Event Bus race events.</p>
+        </section>
+      </div>
+
+      <ul class="entry-links" role="list">
+        <li><span class="link-kind">Example</span><a href="https://github.com/PacktPublishing/Game-Development-Patterns-with-Unity-2021-Second-Edition" target="_blank" rel="noopener">David Baron, <cite>Game Development Patterns with Unity 2021</cite><span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Play</span><a href="https://ronno7.github.io/DesignPatternLab/" target="_blank" rel="noopener">WebGL builds for all four stages<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Source</span><a href="https://github.com/Ronno7/DesignPatternLab/tree/CH10-12" target="_blank" rel="noopener">Ronno7/DesignPatternLab · CH10-12<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+
+      <div class="entry-extra stages">
+        <div class="pattern-columns" aria-hidden="true">
+          <span>Pattern</span><span>Definition</span><span>In this project</span>
+        </div>
+
+        <section class="stage" aria-labelledby="stage-4-5">
+          <header class="stage-head">
+            <h3 id="stage-4-5">Chapters 4–5</h3>
+            <p class="stage-links">
+              <a href="https://ronno7.github.io/DesignPatternLab/ch4-5/" target="_blank" rel="noopener">Play<span class="visually-hidden"> chapters 4–5 (opens in a new tab)</span></a>
+              <a href="https://github.com/Ronno7/DesignPatternLab/tree/CH4-5" target="_blank" rel="noopener">Code<span class="visually-hidden"> for chapters 4–5 (opens in a new tab)</span></a>
+            </p>
+          </header>
+          <dl class="pattern-list">
+            <div class="pattern">
+              <dt>Singleton <span class="ch">Ch. 4</span></dt>
+              <dd><span class="dd-label">Definition</span>Ensures a class has only one instance and gives global access to it.</dd>
+              <dd><span class="dd-label">In this project</span>A generic <code>Singleton&lt;T&gt;</code> base keeps one <code>GameManager</code> alive across scene loads.</dd>
+            </div>
+            <div class="pattern">
+              <dt>State <span class="ch">Ch. 5</span></dt>
+              <dd><span class="dd-label">Definition</span>Changes an object’s behaviour when its internal state changes.</dd>
+              <dd><span class="dd-label">In this project</span>The bike’s start, stop, and turn states run through <code>BikeStateContext</code>.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="stage" aria-labelledby="stage-6-7">
+          <header class="stage-head">
+            <h3 id="stage-6-7">Chapters 6–7</h3>
+            <p class="stage-links">
+              <a href="https://ronno7.github.io/DesignPatternLab/ch6-7/" target="_blank" rel="noopener">Play<span class="visually-hidden"> chapters 6–7 (opens in a new tab)</span></a>
+              <a href="https://github.com/Ronno7/DesignPatternLab/tree/CH6-7" target="_blank" rel="noopener">Code<span class="visually-hidden"> for chapters 6–7 (opens in a new tab)</span></a>
+            </p>
+          </header>
+          <dl class="pattern-list">
+            <div class="pattern">
+              <dt>Event Bus <span class="ch">Ch. 6</span></dt>
+              <dd><span class="dd-label">Definition</span>Lets objects publish and subscribe to events by type without referencing each other.</dd>
+              <dd><span class="dd-label">In this project</span><code>RaceEventBus</code> broadcasts countdown, start, and stop to the HUD, the bike, and the pickups.</dd>
+            </div>
+            <div class="pattern">
+              <dt>Command <span class="ch">Ch. 7</span></dt>
+              <dd><span class="dd-label">Definition</span>Wraps a request as an object so it can be stored, queued, and replayed.</dd>
+              <dd><span class="dd-label">In this project</span>An <code>Invoker</code> records turns, turbo, and later chapter actions with timestamps, then replays them.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="stage" aria-labelledby="stage-8-9">
+          <header class="stage-head">
+            <h3 id="stage-8-9">Chapters 8–9</h3>
+            <p class="stage-links">
+              <a href="https://ronno7.github.io/DesignPatternLab/ch8-9/" target="_blank" rel="noopener">Play<span class="visually-hidden"> chapters 8–9 (opens in a new tab)</span></a>
+              <a href="https://github.com/Ronno7/DesignPatternLab/tree/CH8-9" target="_blank" rel="noopener">Code<span class="visually-hidden"> for chapters 8–9 (opens in a new tab)</span></a>
+            </p>
+          </header>
+          <dl class="pattern-list">
+            <div class="pattern">
+              <dt>Object Pool <span class="ch">Ch. 8</span></dt>
+              <dd><span class="dd-label">Definition</span>Reuses a set of preallocated objects instead of creating and destroying them.</dd>
+              <dd><span class="dd-label">In this project</span><code>DroneObjectPool</code> uses Unity’s <code>ObjectPool</code>. Drones return to the pool after eight seconds.</dd>
+            </div>
+            <div class="pattern">
+              <dt>Observer <span class="ch">Ch. 9</span></dt>
+              <dd><span class="dd-label">Definition</span>A subject keeps a list of observers and notifies them when its state changes.</dd>
+              <dd><span class="dd-label">In this project</span>The bike is the subject. The HUD and camera observe it, and the camera shakes while turbo is on.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="stage" aria-labelledby="stage-10-12">
+          <header class="stage-head">
+            <h3 id="stage-10-12">Chapters 10–12</h3>
+            <p class="stage-links">
+              <a href="https://ronno7.github.io/DesignPatternLab/ch10-12/" target="_blank" rel="noopener">Play<span class="visually-hidden"> chapters 10–12 (opens in a new tab)</span></a>
+              <a href="https://github.com/Ronno7/DesignPatternLab/tree/CH10-12" target="_blank" rel="noopener">Code<span class="visually-hidden"> for chapters 10–12 (opens in a new tab)</span></a>
+            </p>
+          </header>
+          <dl class="pattern-list">
+            <div class="pattern">
+              <dt>Visitor <span class="ch">Ch. 10</span></dt>
+              <dd><span class="dd-label">Definition</span>Adds an operation to a set of classes without changing them. Each element accepts a visitor that performs it.</dd>
+              <dd><span class="dd-label">In this project</span>A <code>PowerUp</code> visits the bike’s shield, engine, and weapon and applies its effect to each.</dd>
+            </div>
+            <div class="pattern">
+              <dt>Strategy <span class="ch">Ch. 11</span></dt>
+              <dd><span class="dd-label">Definition</span>Puts interchangeable algorithms behind one interface so one can be chosen at runtime.</dd>
+              <dd><span class="dd-label">In this project</span>Drones switch between bopping, weaving, and fallback behaviours through <code>IManeuverBehaviour</code>.</dd>
+            </div>
+            <div class="pattern">
+              <dt>Decorator <span class="ch">Ch. 12</span></dt>
+              <dd><span class="dd-label">Definition</span>Wraps an object to add behaviour without changing its class. Wrappers can stack.</dd>
+              <dd><span class="dd-label">In this project</span><code>WeaponDecorator</code> wraps the bike’s weapon with main and secondary attachments that change its range, strength, and fire rate.</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </article>
+
+    <!-- 03 · Spatial Partition -->
+    <article class="entry" id="spatial-partition" aria-labelledby="spatial-title">
+      <header class="entry-head">
+        <p class="entry-num">03</p>
+        <h2 id="spatial-title">Spatial Partition</h2>
+        <p class="entry-project">Outbreak</p>
+      </header>
+
+      <figure class="entry-shot">
+        <img src="assets/img/spatial-partition-outbreak.webp" width="960" height="600" alt="Outbreak build: about 1,500 people on a grid seen from above. White humans walk, orange humans flee, and green zombies chase them. A stats panel shows 265 zombies and the distance-check counts." loading="lazy">
+        <figcaption>38 seconds in. In this frame the grid made 38,827 distance checks where checking everyone would take 653,136.</figcaption>
+      </figure>
+
+      <div class="entry-body">
+        <section>
+          <h3>Definition</h3>
+          <p>Spatial partitioning stores objects in a structure organised by position, so a query like “what is closest to me?” only checks objects in the nearby region instead of every object. A uniform grid is the simplest version: the world is split into fixed cells, and each cell keeps a list of the objects inside it.</p>
+        </section>
+        <section>
+          <h3>In this project</h3>
+          <p>Outbreak is zombie tag with 1,500 people. Every frame, each human looks for the closest zombie in sight and each zombie looks for the closest human. Humans and zombies have separate grids with cells as wide as the sight radius, so a search only visits the cells its circle overlaps. Each cell is a linked list. Agents relink when they cross into a new cell, and a bitten human moves from the human grid to the zombie grid. Space switches to checking everyone, and the panel compares update time and distance checks.</p>
+        </section>
+        <section>
+          <h3>Example and changes</h3>
+          <p>Habrador’s tutorial has friendly spheres chase enemy cubes. Enemies are stored in a grid, and each friendly finds the closest enemy by searching its cell instead of the full list. I kept that scene, added a timing panel, and built Outbreak on the same idea at a larger scale. Both teams search each other, agents change team while the game runs, and the population is large enough for the difference to show. Clicking drops a new zombie, R restarts, and the panel keeps average update times with the partition on and off.</p>
+        </section>
+      </div>
+
+      <ul class="entry-links" role="list">
+        <li><span class="link-kind">Example</span><a href="https://www.habrador.com/tutorials/programming-patterns/19-spatial-partition-pattern/" target="_blank" rel="noopener">Habrador, Spatial Partition Pattern<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Play</span><a href="https://ronno7.github.io/SpatialPartition/" target="_blank" rel="noopener">WebGL build<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Source</span><a href="https://github.com/Ronno7/SpatialPartition/tree/PlusPlus" target="_blank" rel="noopener">Ronno7/SpatialPartition · PlusPlus<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+
+    <!-- 04 · Abstract Factory -->
+    <article class="entry" id="abstract-factory" aria-labelledby="factory-title">
+      <header class="entry-head">
+        <p class="entry-num">04</p>
+        <h2 id="factory-title">Abstract Factory</h2>
+        <p class="entry-project">Spawn Systems ++</p>
+      </header>
+
+      <figure class="entry-shot">
+        <img src="assets/img/abstract-factory-spawn-systems.webp" width="960" height="600" alt="Spawn Systems ++ build: six characters on a platform labelled Merchant, Night Watch, Raider, Infiltrator, Rescue Worker, and Shelter Keeper, below buttons for time of day, village safety, and weather." loading="lazy">
+        <figcaption>One of each role, built from three requirements.</figcaption>
+      </figure>
+
+      <div class="entry-body">
+        <section>
+          <h3>Definition</h3>
+          <p>Abstract Factory provides an interface for creating families of related objects without naming their concrete classes. The client asks for a product and gets one that fits. Which concrete factory makes it is decided in one place.</p>
+        </section>
+        <section>
+          <h3>In this project</h3>
+          <p>The player sets three requirements: time of day, village safety, and weather. <code>CharacterFactory</code> reads them once and picks a concrete factory. That factory uses the time of day to choose the character. The demo only calls <code>Create()</code> and receives an <code>INPC</code>, so it never names a character class. Colours, props, and sound live in <code>SpawnPresentation</code>, separate from factory decisions.</p>
+          <div class="table-scroll" role="region" aria-label="Factory selection by requirement" tabindex="0">
+            <table class="factory-table">
+              <thead>
+                <tr><th scope="col">Weather</th><th scope="col">Safety</th><th scope="col">Day</th><th scope="col">Night</th><th scope="col">Factory</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Clear</td><td>Peaceful</td><td>Merchant</td><td>Night Watch</td><td>Friendly</td></tr>
+                <tr><td>Clear</td><td>Threatened</td><td>Raider</td><td>Infiltrator</td><td>Hostile</td></tr>
+                <tr><td>Storm</td><td>Either</td><td>Rescue Worker</td><td>Shelter Keeper</td><td>Rescue</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h3>Example and changes</h3>
+          <p>Woodfine’s example builds vehicles from requirements. <code>VehicleFactory</code> picks a cycle factory or a motor vehicle factory depending on whether an engine is needed, and that factory picks the vehicle from the wheel and passenger counts. I applied the same structure to villagers with two requirements, then added weather as a third and a <code>RescueCharacterFactory</code> that takes priority in storms. The demo holds up to six characters with a Clear button, and existing characters keep their roles when the conditions change.</p>
+        </section>
+      </div>
+
+      <ul class="entry-links" role="list">
+        <li><span class="link-kind">Example</span><a href="https://dev.to/gary_woodfine/how-to-use-the-abstract-factory-design-pattern-in-c-1gpa" target="_blank" rel="noopener">Gary Woodfine, How to use the Abstract Factory design pattern in C#<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Play</span><a href="https://ronno7.github.io/NPCSpawner/" target="_blank" rel="noopener">WebGL build<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Source</span><a href="https://github.com/Ronno7/NPCSpawner/tree/spawn-systems-%2B%2B" target="_blank" rel="noopener">Ronno7/NPCSpawner · spawn-systems-++<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+
+    <!-- 05 · Single Responsibility Principle -->
+    <article class="entry" id="single-responsibility" aria-labelledby="srp-title">
+      <header class="entry-head">
+        <p class="entry-num">05</p>
+        <h2 id="srp-title">Single Responsibility Principle</h2>
+        <p class="entry-project">Zap the Cubes</p>
+      </header>
+
+      <figure class="entry-shot">
+        <img src="assets/img/srp-zap-the-cubes.webp" width="960" height="600" alt="Zap the Cubes build: four labelled cubes with health bars, Grunt, Venom, Regen, and Turncoat, on a dark arena, with a key explaining each health rule." loading="lazy">
+        <figcaption>Four cubes, four health rules, one NPC class.</figcaption>
+      </figure>
+
+      <div class="entry-body">
+        <section>
+          <h3>Definition</h3>
+          <p>The Single Responsibility Principle says a class should have only one reason to change. Each class does one job, so a change to health rules, UI, or effects is made in one place and does not risk the others.</p>
+        </section>
+        <section>
+          <h3>In this project</h3>
+          <p>Each cube is an NPC made of small components. <code>NPCMovement</code> moves it, <code>HPBar</code> draws its health, <code>NPCParticles</code> plays the death effect, <code>NPCHitPunch</code> reacts to hits, and an <code>IHealth</code> component tracks hit points. <code>NPC</code> only forwards damage to whichever <code>IHealth</code> is attached. The health bar, the particles, and the game’s cube count listen for the <code>OnHPPctChanged</code> and <code>OnDied</code> events instead of being called by the health class.</p>
+        </section>
+        <section>
+          <h3>Example and changes</h3>
+          <p>Weimann’s article starts with one NPC class that tracks health, updates the health bar, and plays a death particle, then splits it into <code>HPBar</code>, <code>NPCParticles</code>, and an <code>IHealth</code> interface with standard and number-of-hits health. I turned that into Zap the Cubes, a short game where you clear four cubes with four health rules. Grunt takes normal damage. Venom gains a stack of poison with each zap. Regen heals constantly. Turncoat flips between being hurt and healed every three seconds. Each rule is a new <code>IHealth</code> class, and the bar and particles work with all four without knowing which one is attached.</p>
+        </section>
+      </div>
+
+      <ul class="entry-links" role="list">
+        <li><span class="link-kind">Example</span><a href="https://web.archive.org/web/20250316152520/https://unity3d.college/2017/01/10/unity3d-architecture-srp/" target="_blank" rel="noopener">Jason Weimann, Understanding the Single Responsibility Principle (archived)<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Play</span><a href="https://ronno7.github.io/HealthyNPCs/" target="_blank" rel="noopener">WebGL build<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Source</span><a href="https://github.com/Ronno7/HealthyNPCs/tree/MoreHealthyNPCs" target="_blank" rel="noopener">Ronno7/HealthyNPCs · MoreHealthyNPCs<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+
+    <!-- 06 · SOLID -->
+    <article class="entry" id="solid" aria-labelledby="solid-title">
+      <header class="entry-head">
+        <p class="entry-num">06</p>
+        <h2 id="solid-title">SOLID</h2>
+        <p class="entry-project">SOLID Selection ++</p>
+      </header>
+
+      <figure class="entry-shot">
+        <img src="assets/img/solid-selection.webp" width="960" height="600" alt="SOLID Selection build: first-person view of a low-poly snowy forest. A dark cube in front of the player is outlined as the current selection, and the selector and display modes are listed at the top left." loading="lazy">
+        <figcaption>Dot product selector with the outline response.</figcaption>
+      </figure>
+
+      <div class="entry-body">
+        <section>
+          <h3>Definition</h3>
+          <p>SOLID is five object-oriented design principles: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion. Together they keep classes small, let new behaviour arrive as new classes rather than edits to working ones, and make high-level code depend on interfaces instead of concrete types.</p>
+        </section>
+        <section>
+          <h3>In this project</h3>
+          <p>Selection is split across three small interfaces. <code>IRayProvider</code> decides where the player is looking, <code>ISelector</code> decides which object that ray picks, and <code>ISelectionResponse</code> decides what happens on select and deselect. <code>SelectionManager</code> depends only on those interfaces and coordinates the transitions. It knows nothing about input, physics, or materials. Any selector or response can be swapped while playing: 1 to 3 choose raycast, dot product, or steady aim, and H and O choose highlight or outline. That covers all five: one job per class, new behaviour added as new classes, any implementation standing in for another, three narrow interfaces instead of one wide one, and a manager that depends on abstractions.</p>
+        </section>
+        <section>
+          <h3>Example and changes</h3>
+          <p>Amat’s tutorial, using the <a href="https://github.com/bslease/SOLID" target="_blank" rel="noopener">course starter project<span class="visually-hidden"> (opens in a new tab)</span></a>, starts with one <code>SelectionManager</code> that raycasts from the mouse, checks a tag, and swaps materials, then refactors it one principle at a time into ray provider, selector, and response classes behind interfaces. I added two features without editing <code>SelectionManager</code>. <code>SteadyAimSelector</code> wraps another <code>ISelector</code> and only returns an object after it has been aimed at for 0.6 seconds. <code>SelectionResponseSwitcher</code> cycles the responses with E. Play mode tests cover both.</p>
+        </section>
+      </div>
+
+      <ul class="entry-links" role="list">
+        <li><span class="link-kind">Example</span><a href="https://www.youtube.com/watch?v=QDldZWvNK_E" target="_blank" rel="noopener">Charles Amat (Infallible Code), SOLID Principles in Unity<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Play</span><a href="https://ronno7.github.io/SOLIDSelection/" target="_blank" rel="noopener">WebGL build<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><span class="link-kind">Source</span><a href="https://github.com/Ronno7/SOLIDSelection/tree/%2B%2B" target="_blank" rel="noopener">Ronno7/SOLIDSelection · ++<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Ryan Smith · SIM 335 Game Engine Architecture</p>
+      <p><a href="https://github.com/Ronno7">github.com/Ronno7</a></p>
+    </div>
+  </footer>
+</body>
+</html>
