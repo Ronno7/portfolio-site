@@ -1,5 +1,5 @@
 /* SIM 335 Assignment Portfolio
-   Besley for headings, Atkinson Hyperlegible Next for text, system mono for code.
+   Besley for headings, Red Hat Text for text, system mono for code.
    Both fonts are self-hosted under the SIL Open Font License (see assets/fonts). */
 
 @font-face {
@@ -19,24 +19,24 @@
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+  font-family: "Red Hat Text";
+  src: url("../fonts/red-hat-text-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/atkinson-hyperlegible-next-latin-400-italic.woff2") format("woff2");
+  font-family: "Red Hat Text";
+  src: url("../fonts/red-hat-text-latin-400-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/atkinson-hyperlegible-next-latin-600-normal.woff2") format("woff2");
+  font-family: "Red Hat Text";
+  src: url("../fonts/red-hat-text-latin-600-normal.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -51,7 +51,7 @@
   --accent-strong: #123e31;
 
   --serif: "Besley", Georgia, "Times New Roman", serif;
-  --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
   --gutter: clamp(1.25rem, 5vw, 3rem);
